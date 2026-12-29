@@ -141,22 +141,22 @@ function tile(p) {
   </article>`
 }
 
-function productGrid(list, editorial) {
+function productGrid(list, showLines, latest) {
   if (!list.length) return '<p class="shop-empty">Здесь пока нет товаров. <a href="#/catalog">Все товары</a></p>'
-  if (!editorial) return `<div class="shop-compact">${list.map(tile).join('')}</div>`
+  if (!showLines) return `<div class="shop-compact">${list.map(tile).join('')}</div>`
   const scents = list.filter(isPerfume)
   const rest = list.filter(p => !isPerfume(p))
-  return `${scents.length ? `<div class="shop-scents">
+  return `<section class="shop-scents${latest ? ' shop-latest' : ''}" aria-label="Парфюм">
     ${scents.map(tile).join('')}
     <a class="shop-campaign" href="#/product/queen" aria-label="Queen of Obsession">
       <img class="shop-mobile" src="${picture('a3054694aa044e02')}" alt="">
       <img src="${picture('1b0f4a1b0c6c2cf8')}" alt="">
     </a>
-  </div>` : ''}
-  ${rest.length ? `<div class="shop-compact">
-    ${scents.length ? '<h2>Другие<br>линейки товаров</h2>' : ''}
+  </section>
+  <section class="shop-compact" aria-labelledby="shop-lines">
+    <h2 id="shop-lines">Другие <br>линейки товаров</h2>
     ${rest.map(tile).join('')}
-  </div>` : ''}`
+  </section>`
 }
 
 const categories = { all: 'Все товары', ...groups, favorites: 'Избранное' }
@@ -169,6 +169,7 @@ const sorters = {
 
 function catalog(root, slug) {
   const group = Object.hasOwn(categories, slug) ? slug : 'all'
+  const showLines = group === 'all' || group === 'perfume'
   root.innerHTML = `<section class="shop-catalog">
     <div class="shop-top">
       <h1>${categories[group]}</h1>
@@ -189,10 +190,10 @@ function catalog(root, slug) {
   const dropdown = tools.querySelector('details')
   const sort = tools.querySelector('select')
   const refresh = () => {
-    const list = products.filter(p => group === 'all' || group === p.category || (group === 'favorites' && isFavorite(p.id)))
+    const list = products.filter(p => showLines || group === p.category || (group === 'favorites' && isFavorite(p.id)))
     if (sorters[sort.value]) list.sort(sorters[sort.value])
     tools.querySelector('span').textContent = sorts[sort.value]
-    root.querySelector('.shop-grid').innerHTML = productGrid(list, sort.value === 'latest' && group !== 'favorites')
+    root.querySelector('.shop-grid').innerHTML = productGrid(list, showLines, sort.value === 'latest')
   }
   refresh()
   sort.onchange = refresh
@@ -238,13 +239,35 @@ function badge(p) {
 }
 
 const captions = ['Флакон', 'Обратная сторона', 'Образ']
+// Original camera frames for the gallery. The small exports stay in the grid and cart.
+const originals = {
+  queen: ['queen-front', 'queen-back', 'queen-look'],
+  gold: ['gold-front'],
+  mini: ['mini'],
+  leather: ['leather'],
+  'leather-red': ['leather-red'],
+}
+
+function gallerySource(p, index) {
+  const frame = originals[p.id]?.[index]
+  return frame ? `assets/gallery/${frame}.jpg` : p.photos[index]
+}
+
+function galleryImage(p, index) {
+  const alt = p.photos.length > 1 ? `${p.name} · ${captions[index]}` : p.name
+  // These original shots and the transparent bag thumbnails have identical framing.
+  const mask = originals[p.id] && p.category === 'bags'
+    ? `class="shop-masked" style="--cutout:url('${p.image}')"` : ''
+  return `<img ${mask} src="${gallerySource(p, index)}" alt="${alt}" fetchpriority="high">`
+}
+
 function gallery(p) {
   const many = p.photos.length > 1
   const campaign = p.photos[0] !== p.image
   return `<div class="shop-gallery">
     ${badge(p)}
     <button class="shop-hero ${campaign ? 'shop-studio' : ''}" data-zoom aria-label="Увеличить фотографию">
-      <span><img src="${p.photos[0]}" alt="${p.name}"></span>
+      <span>${galleryImage(p, 0)}</span>
     </button>
     ${many ? `<div class="shop-thumbs">
       ${p.photos.map((src, i) => `<button data-index="${i}" aria-pressed="${i === 0}">
@@ -332,11 +355,13 @@ function details(p) {
 
 function product(root, p) {
   root.innerHTML = `<article class="shop-product shop-${p.id}">
-    <nav class="shop-crumbs" aria-label="Хлебные крошки">
-      <a href="#/catalog">Каталог</a> / <a href="#/catalog/${p.category}">${groups[p.category]}</a> / ${p.name}
-    </nav>
     <div class="shop-layout">
-      ${gallery(p)}
+      <div class="shop-pin" data-header-slot>
+        <nav class="shop-crumbs" aria-label="Хлебные крошки">
+          <a href="#/catalog">Каталог</a> / <a href="#/catalog/${p.category}">${groups[p.category]}</a> / ${p.name}
+        </nav>
+        ${gallery(p)}
+      </div>
       <div class="shop-info">
         <div class="shop-title"><span>${p.type}</span><h1>${p.name}</h1><p>${p.tagline}</p></div>
         ${purchase(p)}
@@ -358,7 +383,7 @@ function product(root, p) {
   }
   const changePhoto = index => {
     current = (index + p.photos.length) % p.photos.length
-    hero.src = p.photos[current]
+    hero.src = gallerySource(p, current)
     hero.alt = p.name + ' · ' + captions[current]
     page.querySelector('.shop-caption span').textContent = `${current + 1} / ${p.photos.length} · ${captions[current]}`
     select('index', String(current))
@@ -383,7 +408,7 @@ function product(root, p) {
     }
     if (data.index) changePhoto(Number(data.index))
     if (data.dir) changePhoto(current + Number(data.dir))
-    if ('zoom' in data) popup('zoom', p.name, `<img alt="${p.name}" src="${p.photos[current]}">`)
+    if ('zoom' in data) popup('zoom', p.name, galleryImage(p, current))
     if ('sizing' in data) sizeGuide(p)
     if (data.size) {
       option = data.size

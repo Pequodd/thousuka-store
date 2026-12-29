@@ -58,17 +58,19 @@ export function renderHome(root) {
   root.className = 'home'
   root.innerHTML = `
     <div class="hp-opening">
-      <section class="hero" aria-roledescription="Карусель" aria-label="Коллекции">
-        <div class="hero-photos"></div>
-        <div class="hero-detail" aria-live="polite">
-          <h1></h1>
-          <p></p>
-          <a class="hero-link" href="#/catalog">За покупками</a>
-        </div>
-        <div class="hero-tabs">
-          ${slides.map((_, i) => `<button data-index="${i}" aria-label="Слайд ${i + 1}"></button>`).join('')}
-        </div>
-      </section>
+      <div class="hp-cover" data-header-slot>
+        <section class="hero" aria-roledescription="Карусель" aria-label="Коллекции">
+          <div class="hero-photos"></div>
+          <div class="hero-detail" aria-live="polite">
+            <h1></h1>
+            <p></p>
+            <a class="hero-link" href="#/catalog">За покупками</a>
+          </div>
+          <div class="hero-tabs">
+            ${slides.map((_, i) => `<button data-index="${i}" aria-label="Слайд ${i + 1}"></button>`).join('')}
+          </div>
+        </section>
+      </div>
       <section class="hp-journal">
         <div class="hp-journal-art">
           <img src="assets/pages/e44dba445444f888.png" decoding="async" fetchpriority="low" alt="">

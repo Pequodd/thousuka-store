@@ -3,6 +3,7 @@ import { products, renderShop } from './shop.js'
 import { getCart } from './store.js'
 
 const main = document.querySelector('main')
+const header = document.querySelector('.site-header')
 const bar = document.querySelector('.site-bar')
 const menu = document.querySelector('.site-menu')
 const count = document.querySelector('.cart-count')
@@ -117,6 +118,10 @@ async function render() {
     if (revision !== ticket) return
     renderPage(view, route, slug)
   }
+  // Keep the same menu, search controls and cart counter across views.
+  const pin = view.querySelector('[data-header-slot]')
+  if (pin) pin.prepend(header)
+  else if (main.contains(header)) main.before(header)
   main.replaceChildren(view)
   if (ticket > 1) main.focus({ preventScroll: true })
   window.scrollTo(0, 0)
