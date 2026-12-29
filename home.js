@@ -54,6 +54,48 @@ function photo(name, alt = '') {
   return `<img src="${asset(name + '.png')}" alt="${alt}" loading="lazy" decoding="async">`
 }
 
+function video(name, label = '') {
+  const base = 'assets/video/' + name
+  return `<video src="${base}.mp4" poster="${base}-poster.webp"
+    ${label ? `aria-label="${label}"` : 'aria-hidden="true"'}
+    muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>`
+}
+
+function watchVideos(root) {
+  const videos = root.querySelectorAll('video')
+  const visible = new Set()
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  function sync() {
+    for (const video of videos) {
+      if (document.hidden || reducedMotion.matches || !visible.has(video)) {
+        video.pause()
+      } else if (video.paused) {
+        // The poster stays visible if the browser blocks automatic playback.
+        video.play().catch(() => {})
+      }
+    }
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= 0.1) visible.add(entry.target)
+      else visible.delete(entry.target)
+    }
+    sync()
+  }, { threshold: 0.1 })
+  videos.forEach(video => observer.observe(video))
+  document.addEventListener('visibilitychange', sync)
+  reducedMotion.addEventListener('change', sync)
+
+  return () => {
+    observer.disconnect()
+    document.removeEventListener('visibilitychange', sync)
+    reducedMotion.removeEventListener('change', sync)
+    videos.forEach(video => video.pause())
+  }
+}
+
 export function renderHome(root) {
   root.className = 'home'
   root.innerHTML = `
@@ -72,11 +114,7 @@ export function renderHome(root) {
         </section>
       </div>
       <section class="hp-journal">
-        <div class="hp-journal-art">
-          <img src="assets/pages/e44dba445444f888.png" decoding="async" fetchpriority="low" alt="">
-          ${artwork('4aca21c2ce0bfe3f', '4a39335d32ea1add')}
-          <img src="assets/pages/f8c0103ef3376738.png" decoding="async" fetchpriority="low" alt="Queen of Obsession">
-        </div>
+        <div class="hp-journal-art">${video('journal')}</div>
         <div class="hp-journal-copy">
           <h2>Истории о вещах, которые мы создаём, и о том, как они живут в кадре</h2>
           <p>Читайте в нашем блоге</p>
@@ -99,7 +137,7 @@ export function renderHome(root) {
       <div class="hp-categories">${categories.map(category).join('')}</div>
     </section>
     <a class="hp-campaign" href="#/catalog/perfume" aria-label="К коллекции парфюмов">
-      <img src="assets/shop/1b0f4a1b0c6c2cf8.png" alt="Парфюм THOUSUKA" loading="lazy">
+      ${video('campaign')}
     </a>
     <section class="hp-inset hp-idea">
       <div class="hp-idea-text">
@@ -108,7 +146,7 @@ export function renderHome(root) {
       </div>
       <figure class="hp-portrait">${photo('a2ff10871b9c8a32','Образ из коллекции белья')}</figure>
       <p class="hp-quote">Каждая деталь Thousuka — отражение внутренней гармонии, смелости и стремления к самовыражению.</p>
-      <figure class="hp-detail">${photo('8a840c2f706319d4','Красная мини-сумка')}</figure>
+      <figure class="hp-detail">${video('editorial-bag','Красная мини-сумка THOUSUKA')}</figure>
     </section>
     <div class="hp-inset hp-gallery">
       <figure>${photo('8791aca451c0de55','Чёрное кружево и сумка THOUSUKA')}</figure>
@@ -154,4 +192,5 @@ export function renderHome(root) {
   root.querySelectorAll('[data-buy]').forEach(button => {
     button.onclick = () => openProductDialog(button.dataset.buy)
   })
+  return watchVideos(root)
 }

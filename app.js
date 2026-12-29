@@ -91,6 +91,7 @@ newsletter.onsubmit = event => {
 }
 
 let revision = 0
+let disposeView
 async function render() {
   const ticket = ++revision
   let [, route = '', slug = ''] = location.hash.split('/')
@@ -107,7 +108,8 @@ async function render() {
     else a.removeAttribute('aria-current')
   })
   const view = document.createElement('div')
-  if (!route) renderHome(view)
+  let cleanup
+  if (!route) cleanup = renderHome(view)
   else if (route === 'catalog' || product) renderShop(view, route, slug)
   else if (['cart','checkout','account','success','declined'].includes(route)) {
     const { renderOrders } = await import('./orders.js')
@@ -118,6 +120,8 @@ async function render() {
     if (revision !== ticket) return
     renderPage(view, route, slug)
   }
+  disposeView?.()
+  disposeView = cleanup
   // Keep the same menu, search controls and cart counter across views.
   const pin = view.querySelector('[data-header-slot]')
   if (pin) pin.prepend(header)
