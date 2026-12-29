@@ -627,74 +627,55 @@ function articlePage() {
         </nav>
       </aside>
       <div class="ed-chapters">
-        <section class="ed-first" data-part id="chapter-0">
-          <h2>Почему один аромат хочется носить каждый день, а другой оставить для особенного вечера?</h2>
-          <div>
+        <div class="ed-spread">
+          <section data-part id="chapter-0">
+            <h2>Почему один аромат хочется носить каждый день, а другой оставить для особенного вечера?</h2>
             <p>Одни композиции дарят ощущение лёгкости и свободы, другие раскрывают чувственность, глубину и внутреннюю уверенность. Мы выбираем парфюм и за его звучание, и за эмоции, которые он вызывает.</p>
             <p>Со временем любимый аромат становится частью повседневных ритуалов, сохраняя в себе воспоминания о людях, местах и мгновениях.</p>
-          </div>
+          </section>
           ${photo('16d4134485621e87','Два портрета с флаконом THOUSUKA')}
-        </section>
-        <section class="ed-ritual" data-part id="chapter-1">
-          <div>
+          <section data-part id="chapter-1">
             <h2>Личный ритуал</h2>
             <p>Каждая парфюмерная композиция раскрывается по-своему, постепенно меняясь при соприкосновении с кожей. Свежие цитрусовые ноты сменяются мягкими цветочными аккордами, а тёплые древесные и амбровые оттенки оставляют тонкий, запоминающийся шлейф.</p>
-          </div>
-          ${photo('4fa73e80888ac61c','Флакон и белые цветы')}
-          <p class="ed-thought">
-            <img src="assets/home/38f071ece7861ef6.svg" width="45" height="47" alt="">
-            Аромат не обязательно должен привлекать внимание окружающих. Иногда его ценность в том, что он остаётся маленьким личным удовольствием, доступным только вам.
-          </p>
-        </section>
-        <section class="ed-daylight" data-part id="chapter-2">
+            <p>Аромат не обязательно должен привлекать внимание окружающих. Иногда его ценность в том, что он остаётся маленьким личным удовольствием, доступным только вам.</p>
+          </section>
+        </div>
+        <section data-part id="chapter-2">
           <h2>День и вечер</h2>
-          <figure>
-            <picture>
-              <source media="(max-width:760px)" srcset="${base}8a933678b7381293.png">
-              ${photo('d0061f980820cbb1','Девушка с флаконом в солнечном свете')}
-            </picture>
-            <figcaption><p>Для повседневного образа часто выбирают прозрачные цветочные, цитрусовые или мягкие мускусные композиции. Они деликатно дополняют образ, не перегружая его.</p></figcaption>
-          </figure>
-          <figure>
-            ${photo('bf2c64ac2a3d1c14','Чёрный флакон с золотым знаком на бархате')}
-            <figcaption><p>Вечером на первый план могут выходить более глубокие аккорды амбры, сандала, ванили и пряностей. Но насыщенный аромат может стать и частью утреннего ритуала, а лёгкая, почти невесомая композиция органично дополнит вечерний образ.</p></figcaption>
-          </figure>
+          <p>Для повседневного образа часто выбирают прозрачные цветочные, цитрусовые или мягкие мускусные композиции. Они деликатно дополняют образ, не перегружая его.</p>
+          <p>Вечером на первый план могут выходить более глубокие аккорды амбры, сандала, ванили и пряностей. Но насыщенный аромат может стать и частью утреннего ритуала, а лёгкая, почти невесомая композиция органично дополнит вечерний образ.</p>
         </section>
-        <section class="ed-testing" data-part id="chapter-3">
-          <div>
-            <h2>Как тестировать аромат</h2>
-            <p>Позвольте парфюму раскрыться на коже. Запомните первое впечатление и прислушайтесь к его звучанию спустя несколько часов. Какие ноты ещё слышны, а какие появились только сейчас?</p>
-          </div>
+        <section data-part id="chapter-3">
+          <h2>Как тестировать аромат</h2>
+          <p>Позвольте парфюму раскрыться на коже. Запомните первое впечатление и прислушайтесь к его звучанию спустя несколько часов. Какие ноты ещё слышны, а какие появились только сейчас?</p>
           <dl class="ed-notes">
             ${notes.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}
           </dl>
         </section>
-        <section class="ed-application" data-part id="chapter-4">
-          <div>
-            <h2>Куда наносить парфюм</h2>
-            <table aria-label="Примеры нанесения парфюма">
-              <thead><tr><th scope="col">Ситуация</th><th scope="col">Звучание</th><th scope="col">Как наносить</th></tr></thead>
-              <tbody>${usage.map(([where,sound,how]) => `<tr><th scope="row">${where}</th>
-                <td data-label="Звучание">${sound}</td><td data-label="Как наносить">${how}</td></tr>`).join('')}</tbody>
-            </table>
-          </div>
-          ${photo('5a105b2d67a47ff6','Распыление парфюма на запястье')}
+        <picture class="ed-application">
+          <source media="(max-width:760px)" srcset="${base}8a933678b7381293.png">
+          ${photo('d0061f980820cbb1','Нанесение аромата')}
+        </picture>
+        <section data-part id="chapter-4">
+          <h2>Куда наносить парфюм</h2>
+          <table aria-label="Примеры нанесения парфюма">
+            <thead><tr><th scope="col">Ситуация</th><th scope="col">Звучание</th><th scope="col">Как наносить</th></tr></thead>
+            <tbody>${usage.map(([where,sound,how]) => `<tr><th scope="row">${where}</th>
+              <td data-label="Звучание">${sound}</td><td data-label="Как наносить">${how}</td></tr>`).join('')}</tbody>
+          </table>
         </section>
-        <section class="ed-faq" data-part id="chapter-5">
-          <h2>Частые вопросы</h2>
-          <div>
+        <div class="ed-spread">
+          <section data-part id="chapter-5">
+            <h2>Частые вопросы</h2>
             <h3>Почему на другом человеке аромат звучит иначе?</h3>
             <p>Температура кожи, окружающая среда и даже время года влияют на восприятие парфюма. Одна и та же композиция может звучать совершенно по-разному на разных людях.</p>
-          </div>
-          <div>
             <h3>Почему через несколько часов я чувствую другие ноты?</h3>
             <p>Первое впечатление создают верхние ноты. За ними следует сердце композиции, определяющее её характер. Базовые ноты проявляются позже и дольше остаются на коже.</p>
-          </div>
-          <div>
             <h3>Как понять, что аромат мне подходит?</h3>
             <p>Обратите внимание, хочется ли вам вернуться к нему на следующий день. Иногда именно самые неожиданные композиции становятся любимыми.</p>
-          </div>
-        </section>
+          </section>
+          ${photo('4fa73e80888ac61c','Флакон и белые цветы')}
+        </div>
       </div>
     </div>
   </article>`;
@@ -732,6 +713,7 @@ function initArticle(root) {
   const parts = [...root.querySelectorAll('[data-part]')];
   if (!parts.length) return;
   const nav = root.querySelector('.ed-article nav');
+  const index = root.querySelector('.ed-index');
   const links = [...nav.querySelectorAll('button')];
   const progress = root.querySelector('.ed-progress');
   const article = root.querySelector('.ed-article');
@@ -749,9 +731,11 @@ function initArticle(root) {
     active = current;
     const link = links[current];
     link.setAttribute('aria-current', 'location');
-    // Keep the current chapter visible in the horizontal mobile navigation.
+    // Keep the current chapter in view without scrolling the article.
     if (nav.scrollWidth > nav.clientWidth) {
       nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    } else if (index.scrollHeight > index.clientHeight) {
+      index.scrollTop = nav.offsetTop + link.offsetTop - (index.clientHeight - link.offsetHeight) / 2;
     }
   }
 
