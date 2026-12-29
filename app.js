@@ -109,7 +109,7 @@ async function render() {
   })
   const view = document.createElement('div')
   let cleanup
-  if (!route) cleanup = renderHome(view)
+  if (!route) cleanup = renderHome(view, header)
   else if (route === 'catalog' || product) renderShop(view, route, slug)
   else if (['cart','checkout','account','success','declined'].includes(route)) {
     const { renderOrders } = await import('./orders.js')

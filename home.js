@@ -96,23 +96,23 @@ function watchVideos(root) {
   }
 }
 
-export function renderHome(root) {
+export function renderHome(root, header) {
   root.className = 'home'
   root.innerHTML = `
     <div class="hp-opening">
-      <div class="hp-cover" data-header-slot>
-        <section class="hero" aria-roledescription="Карусель" aria-label="Коллекции">
-          <div class="hero-photos"></div>
-          <div class="hero-detail" aria-live="polite">
-            <h1></h1>
-            <p></p>
-            <a class="hero-link" href="#/catalog">За покупками</a>
-          </div>
-          <div class="hero-tabs">
-            ${slides.map((_, i) => `<button data-index="${i}" aria-label="Слайд ${i + 1}"></button>`).join('')}
-          </div>
-        </section>
-      </div>
+      <section class="hero" aria-roledescription="Карусель" aria-label="Коллекции">
+        <div class="hero-photos"></div>
+        <div class="hero-detail" aria-live="polite">
+          <h1></h1>
+          <p></p>
+          <a class="hero-link" href="#/catalog">За покупками</a>
+        </div>
+        <div class="hero-tabs">
+          ${slides.map((_, i) => `<button data-index="${i}" aria-label="Слайд ${i + 1}"></button>`).join('')}
+        </div>
+      </section>
+    </div>
+    <div class="hp-content">
       <section class="hp-journal">
         <div class="hp-journal-art">${video('journal')}</div>
         <div class="hp-journal-copy">
@@ -121,41 +121,54 @@ export function renderHome(root) {
           <a href="#/blog">Все статьи</a>
         </div>
       </section>
-    </div>
-    <section class="hp-inset hp-collection">
-      <div><h2>Парфюмы ТЫЛЮБОВЬ</h2><p>Выбирай то, что откликается именно тебе</p></div>
-      <div class="hp-bottles">${['queen','gold','platinum'].map(perfume).join('')}</div>
-      <a href="#/catalog" class="hp-all">Смотреть все товары <img src="assets/home/7e24bf0ab5af61ee.svg" alt=""></a>
-    </section>
-    <div class="hp-manifest">
-      ${artwork('38f071ece7861ef6','77d057740a355dc9')}
-      <p>ТЫЛЮБОВЬ — мир, в котором встречаются чувственность, смелость и любовь к самовыражению.</p>
-    </div>
-    <section class="hp-inset">
-      <h2>Категории</h2>
-      <p>Выбирай по настроению — от аромата до украшений</p>
-      <div class="hp-categories">${categories.map(category).join('')}</div>
-    </section>
-    <a class="hp-campaign" href="#/catalog/perfume" aria-label="К коллекции парфюмов">
-      ${video('campaign')}
-    </a>
-    <section class="hp-inset hp-idea">
-      <div class="hp-idea-text">
-        <h2>Философия бренда это воплощение элегантности и силы</h2>
-        <p>Это воплощение элегантности и силы. Бренд, созданный для женщин, уверенно заявляющих о своей уникальности и не боящихся быть в центре внимания. Наш бренд объединяет в себе коллекцию из ароматов, аксессуаров и одежды и постоянно расширяет свои горизонты.</p>
+      <section class="hp-inset hp-collection">
+        <div><h2>Парфюмы ТЫЛЮБОВЬ</h2><p>Выбирай то, что откликается именно тебе</p></div>
+        <div class="hp-bottles">${['queen','gold','platinum'].map(perfume).join('')}</div>
+        <a href="#/catalog" class="hp-all">Смотреть все товары <img src="assets/home/7e24bf0ab5af61ee.svg" alt=""></a>
+      </section>
+      <div class="hp-manifest">
+        ${artwork('38f071ece7861ef6','77d057740a355dc9')}
+        <p>ТЫЛЮБОВЬ — мир, в котором встречаются чувственность, смелость и любовь к самовыражению.</p>
       </div>
-      <figure class="hp-portrait">${photo('a2ff10871b9c8a32','Образ из коллекции белья')}</figure>
-      <p class="hp-quote">Каждая деталь Thousuka — отражение внутренней гармонии, смелости и стремления к самовыражению.</p>
-      <figure class="hp-detail">${video('editorial-bag','Красная мини-сумка THOUSUKA')}</figure>
-    </section>
-    <div class="hp-inset hp-gallery">
-      <figure>${photo('8791aca451c0de55','Чёрное кружево и сумка THOUSUKA')}</figure>
-      <figure>${photo('8791aca451c0de55')}</figure>
-      <figure>${photo('55a5b94d7dfc0c95')}${photo('7a43304ea2cd3d21','Бельё из красного кружева')}</figure>
-      <figure>${photo('9b635fa7764e97b2','Образ с чёрной сумкой')}</figure>
+      <section class="hp-inset">
+        <h2>Категории</h2>
+        <p>Выбирай по настроению — от аромата до украшений</p>
+        <div class="hp-categories">${categories.map(category).join('')}</div>
+      </section>
+      <a class="hp-campaign" href="#/catalog/perfume" aria-label="К коллекции парфюмов">
+        ${video('campaign')}
+      </a>
+      <section class="hp-inset hp-idea">
+        <div class="hp-idea-text">
+          <h2>Философия бренда это воплощение элегантности и силы</h2>
+          <p>Это воплощение элегантности и силы. Бренд, созданный для женщин, уверенно заявляющих о своей уникальности и не боящихся быть в центре внимания. Наш бренд объединяет в себе коллекцию из ароматов, аксессуаров и одежды и постоянно расширяет свои горизонты.</p>
+        </div>
+        <figure class="hp-portrait">${photo('a2ff10871b9c8a32','Образ из коллекции белья')}</figure>
+        <p class="hp-quote">Каждая деталь Thousuka — отражение внутренней гармонии, смелости и стремления к самовыражению.</p>
+        <figure class="hp-detail">${video('editorial-bag','Красная мини-сумка THOUSUKA')}</figure>
+      </section>
+      <div class="hp-inset hp-gallery">
+        <figure>${photo('8791aca451c0de55','Чёрное кружево и сумка THOUSUKA')}</figure>
+        <figure>${photo('8791aca451c0de55')}</figure>
+        <figure>${photo('55a5b94d7dfc0c95')}${photo('7a43304ea2cd3d21','Бельё из красного кружева')}</figure>
+        <figure>${photo('9b635fa7764e97b2','Образ с чёрной сумкой')}</figure>
+      </div>
     </div>`
 
   const hero = root.querySelector('.hero')
+  const journal = root.querySelector('.hp-journal')
+  function syncHeader() {
+    header.classList.toggle('is-glass', window.scrollY > 0 && journal.getBoundingClientRect().top > 0)
+  }
+  window.addEventListener('scroll', syncHeader, { passive: true })
+  window.addEventListener('resize', syncHeader)
+  syncHeader()
+  hero.addEventListener('focusin', event => {
+    if (event.target.getBoundingClientRect().bottom > journal.getBoundingClientRect().top) {
+      window.scrollTo(0, 0)
+    }
+  })
+
   const tabs = hero.querySelectorAll('.hero-tabs button')
   let current = 0
   function select(index) {
@@ -192,5 +205,11 @@ export function renderHome(root) {
   root.querySelectorAll('[data-buy]').forEach(button => {
     button.onclick = () => openProductDialog(button.dataset.buy)
   })
-  return watchVideos(root)
+  const stopVideos = watchVideos(root)
+  return () => {
+    stopVideos()
+    window.removeEventListener('scroll', syncHeader)
+    window.removeEventListener('resize', syncHeader)
+    header.classList.remove('is-glass')
+  }
 }
