@@ -118,7 +118,7 @@ async function render() {
   } else {
     const { renderPage } = await import('./pages.js')
     if (revision !== ticket) return
-    renderPage(view, route, slug)
+    cleanup = renderPage(view, route, slug)
   }
   disposeView?.()
   disposeView = cleanup

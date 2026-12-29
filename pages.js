@@ -395,19 +395,6 @@ const article = {
     "05  Куда наносить",
     "06  Частые вопросы"
   ],
-  "intro": "Почему один аромат хочется носить каждый день, а другой оставить для особенного вечера? Парфюм становится частью нашей индивидуальности",
-  "first": [
-    "Аромат способен стать продолжением нашей личности, подчеркнуть характер и передать настроение без единого слова. Одни композиции дарят ощущение лёгкости и свободы, другие раскрывают чувственность, глубину и внутреннюю уверенность. Мы выбираем парфюм не только за звучание, но и за эмоции, которые он вызывает. Со временем любимый аромат становится частью повседневных ритуалов, сохраняя в себе воспоминания о людях, местах и мгновениях.",
-    "Каждая парфюмерная композиция раскрывается по-своему, постепенно меняясь при соприкосновении с кожей. Свежие цитрусовые ноты сменяются мягкими цветочными аккордами, а тёплые древесные и амбровые оттенки оставляют тонкий, запоминающийся шлейф. В этом постепенном раскрытии заключается особая магия парфюмерии. Найти свой аромат значит почувствовать внутреннее совпадение, когда композиция становится естественным продолжением образа, объяснений."
-  ],
-  "subheading": "От едва уловимых нот до выразительного шлейфа: каждый аромат отражает наш характер, раскрывает новые грани чувственности и оставляет особенное впечатление.",
-  "ritual": [
-    "Парфюм раскрывается постепенно, меняя своё звучание в течение дня. Первое впечатление создают верхние ноты: лёгкие, яркие и мимолётные. За ними следует сердце композиции, определяющее её настроение и характер. Базовые ноты проявляются позже, оставаясь на коже и формируя тот самый шлейф, по которому мы запоминаем аромат.",
-    "Одна и та же композиция может звучать совершенно по-разному на разных людях. Температура кожи, окружающая среда и даже время года влияют на восприятие парфюма. Именно эта изменчивость делает знакомство с ароматом таким личным и увлекательным. Для повседневного образа часто выбирают прозрачные цветочные, цитрусовые или мягкие мускусные композиции. Они деликатно дополняют образ, не перегружая его.",
-    "Вечером на первый план могут выходить более глубокие аккорды амбры, сандала, ванили и пряностей, создающие атмосферу чувственности и загадочности. Однако в парфюмерии нет строгих правил. Насыщенный аромат может стать частью утреннего ритуала, а лёгкая, почти невесомая композиция органично дополнит вечерний образ. Всё зависит от того, какое ощущение хочется сохранить в конкретный момент.",
-    "Выбирая парфюм, позвольте ему раскрыться на коже. Не торопитесь с первым впечатлением, прислушайтесь к его звучанию спустя несколько часов. Иногда именно самые неожиданные композиции становятся любимыми.",
-    "Аромат не обязательно должен привлекать внимание окружающих. Иногда его ценность заключается в том, что он остаётся маленьким личным удовольствием, доступным только вам. Это особенная форма близости с собой, которая не требует ни повода, ни объяснений."
-  ],
   "usage": [
     [
       "Каждый день",
@@ -440,7 +427,7 @@ const article = {
     ],
     [
       "Шлейф аромата",
-      "Невидимый след, который остаётся в пространстве и в памяти"
+      "Невидимый след, который остаётся в пространстве и в памяти."
     ]
   ]
 };
@@ -622,70 +609,74 @@ function initBlog(root, list) {
 
 
 function articlePage() {
-  const { ritual, first, usage, notes } = article;
-  const paragraphs = strings => strings.map(s => `<p>${s}</p>`).join('');
-  const illustration = (image, alt) => `<div class="ed-illustrated">
-    <p>${ritual[0]}</p>
-    ${photo(image,alt)}
-    <div>${paragraphs(ritual.slice(1))}</div>
-  </div>`;
+  const { title, lead, contents, notes, usage } = article;
   return `<article class="ed-article">
-    <div class="ed-progress"></div>
+    <div class="ed-progress" aria-hidden="true"></div>
     <div class="ed-article-hero">
-      <h1>${article.title}</h1>
-      <p>${article.lead}</p>
+      <h1>${title}</h1>
+      <p>${lead}</p>
     </div>
     <div class="ed-article-body">
-      <section class="ed-columns" data-part>
-        <aside>
-          <div class="ed-reading">
-            <a href="#/blog">${icon('f97625ebe7a28ad6')} Все статьи</a>
-            ЧТЕНИЕ 4 МИНУТЫ
-          </div>
-          <nav aria-label="Содержание статьи">
-            ${article.contents.map((s,i) => `<button ${i ? '' : 'aria-current="true"'}>${s}</button>`).join('')}
-          </nav>
-        </aside>
-        <div>
-          <h2>${article.intro}</h2>
-          <div class="ed-pair">${paragraphs(first)}</div>
+      <aside class="ed-index">
+        <div class="ed-reading">
+          <a href="#/blog">${icon('f97625ebe7a28ad6')} Все статьи</a>
+          <span>2 минуты чтения</span>
         </div>
-      </section>
-      <section class="ed-columns" data-part>
-        <div class="ed-kicker">ЛИЧНЫЙ РИТУАЛ</div>
-        <div>
-          <h2>${article.subheading}</h2>
-          ${illustration('16d4134485621e87','Два портрета с флаконом')}
-          <table data-part>
-            <thead><tr><th>Ситуация</th><th>Звучание</th><th>Как наносить</th></tr></thead>
-            <tbody>${usage.map(([where,sound,how]) => `<tr><th scope="row">${where}</th>
-              <td data-label="Звучание">${sound}</td><td data-label="Как наносить">${how}</td></tr>`).join('')}</tbody>
-          </table>
+        <nav aria-label="Содержание статьи">
+          ${contents.map((label,i) => `<button aria-controls="chapter-${i}" ${i ? '' : 'aria-current="location"'}>${label}</button>`).join('')}
+        </nav>
+      </aside>
+      <div class="ed-chapters">
+        <div class="ed-spread">
+          <section data-part id="chapter-0">
+            <h2>Почему один аромат хочется носить каждый день, а другой оставить для особенного вечера?</h2>
+            <p>Одни композиции дарят ощущение лёгкости и свободы, другие раскрывают чувственность, глубину и внутреннюю уверенность. Мы выбираем парфюм и за его звучание, и за эмоции, которые он вызывает.</p>
+            <p>Со временем любимый аромат становится частью повседневных ритуалов, сохраняя в себе воспоминания о людях, местах и мгновениях.</p>
+          </section>
+          ${photo('16d4134485621e87','Два портрета с флаконом THOUSUKA')}
+          <section data-part id="chapter-1">
+            <h2>Личный ритуал</h2>
+            <p>Каждая парфюмерная композиция раскрывается по-своему, постепенно меняясь при соприкосновении с кожей. Свежие цитрусовые ноты сменяются мягкими цветочными аккордами, а тёплые древесные и амбровые оттенки оставляют тонкий, запоминающийся шлейф.</p>
+            <p>Аромат не обязательно должен привлекать внимание окружающих. Иногда его ценность в том, что он остаётся маленьким личным удовольствием, доступным только вам.</p>
+          </section>
         </div>
-      </section>
-      <section class="ed-columns ed-testing" data-part>
-        <div class="ed-kicker">ЛИЧНЫЙ РИТУАЛ</div>
-        <h2>${article.subheading}</h2>
-        ${photo('16d4134485621e87','Деталь портрета')}
-        <div class="ed-pair">
-          <div>${paragraphs(ritual.slice(0,2))}</div>
-          <div>${paragraphs(ritual.slice(0,2))}</div>
-        </div>
-      </section>
-      <section class="ed-notes" data-part>
-        <h2>Аромат меняется со временем</h2>
-        <div>${notes.map(([title,text]) => `<div><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
-      </section>
-      <section data-part>
+        <section data-part id="chapter-2">
+          <h2>День и вечер</h2>
+          <p>Для повседневного образа часто выбирают прозрачные цветочные, цитрусовые или мягкие мускусные композиции. Они деликатно дополняют образ, не перегружая его.</p>
+          <p>Вечером на первый план могут выходить более глубокие аккорды амбры, сандала, ванили и пряностей. Но насыщенный аромат может стать и частью утреннего ритуала, а лёгкая, почти невесомая композиция органично дополнит вечерний образ.</p>
+        </section>
+        <section data-part id="chapter-3">
+          <h2>Как тестировать аромат</h2>
+          <p>Позвольте парфюму раскрыться на коже. Запомните первое впечатление и прислушайтесь к его звучанию спустя несколько часов. Какие ноты ещё слышны, а какие появились только сейчас?</p>
+          <dl class="ed-notes">
+            ${notes.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}
+          </dl>
+        </section>
         <picture class="ed-application">
           <source media="(max-width:760px)" srcset="${base}8a933678b7381293.png">
           ${photo('d0061f980820cbb1','Нанесение аромата')}
         </picture>
-        <div class="ed-columns ed-ending">
-          <div class="ed-kicker">ЛИЧНЫЙ РИТУАЛ</div>
-          ${illustration('4fa73e80888ac61c','Флакон и белые цветы')}
+        <section data-part id="chapter-4">
+          <h2>Куда наносить парфюм</h2>
+          <table aria-label="Примеры нанесения парфюма">
+            <thead><tr><th scope="col">Ситуация</th><th scope="col">Звучание</th><th scope="col">Как наносить</th></tr></thead>
+            <tbody>${usage.map(([where,sound,how]) => `<tr><th scope="row">${where}</th>
+              <td data-label="Звучание">${sound}</td><td data-label="Как наносить">${how}</td></tr>`).join('')}</tbody>
+          </table>
+        </section>
+        <div class="ed-spread">
+          <section data-part id="chapter-5">
+            <h2>Частые вопросы</h2>
+            <h3>Почему на другом человеке аромат звучит иначе?</h3>
+            <p>Температура кожи, окружающая среда и даже время года влияют на восприятие парфюма. Одна и та же композиция может звучать совершенно по-разному на разных людях.</p>
+            <h3>Почему через несколько часов я чувствую другие ноты?</h3>
+            <p>Первое впечатление создают верхние ноты. За ними следует сердце композиции, определяющее её характер. Базовые ноты проявляются позже и дольше остаются на коже.</p>
+            <h3>Как понять, что аромат мне подходит?</h3>
+            <p>Обратите внимание, хочется ли вам вернуться к нему на следующий день. Иногда именно самые неожиданные композиции становятся любимыми.</p>
+          </section>
+          ${photo('4fa73e80888ac61c','Флакон и белые цветы')}
         </div>
-      </section>
+      </div>
     </div>
   </article>`;
 }
@@ -719,15 +710,42 @@ function shortArticle(id) {
 }
 
 function initArticle(root) {
-  const parts = root.querySelectorAll('[data-part]');
-  const links = root.querySelectorAll('.ed-article nav button');
+  const parts = [...root.querySelectorAll('[data-part]')];
+  if (!parts.length) return;
+  const nav = root.querySelector('.ed-article nav');
+  const links = [...nav.querySelectorAll('button')];
+  const progress = root.querySelector('.ed-progress');
+  const article = root.querySelector('.ed-article');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+
+  function syncReading() {
+    const bounds = article.getBoundingClientRect();
+    const amount = -bounds.top / Math.max(1, bounds.height - innerHeight);
+    progress.style.transform = `scaleX(${Math.min(1, Math.max(0, amount))})`;
+    const marker = Math.max(100, Math.min(180, innerHeight * 0.2));
+    const current = Math.max(0, parts.findLastIndex(part => part.getBoundingClientRect().top <= marker));
+    if (active === current) return;
+    links[active].removeAttribute('aria-current');
+    active = current;
+    const link = links[current];
+    link.setAttribute('aria-current', 'location');
+    // Keep the current chapter visible in the horizontal mobile navigation.
+    if (nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    }
+  }
+
   links.forEach((link,i) => {
-    link.onclick = () => {
-      links.forEach(l => l.removeAttribute('aria-current'));
-      link.setAttribute('aria-current','true');
-      parts[i].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    };
+    link.onclick = () => parts[i].scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
   });
+  const observer = new ResizeObserver(syncReading);
+  observer.observe(article);
+  window.addEventListener('scroll', syncReading, { passive: true });
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('scroll', syncReading);
+  };
 }
 
 export function renderPage(root, route, slug) {
@@ -745,5 +763,5 @@ export function renderPage(root, route, slug) {
   root.innerHTML = `<div class="ed-page">${render()}</div>`;
   if (route === 'contacts') root.querySelector('.ed-letter').onsubmit = prepareLetter;
   if (route === 'blog') initBlog(root, slug === 'list');
-  if (route === 'article') initArticle(root);
+  if (route === 'article') return initArticle(root);
 }
